@@ -1,20 +1,19 @@
 public class PalindromeCheckerApp1 {
-
-    public static boolean isPalindrome(String str) {
+    public static boolean isPalindrome(String input) {
 
         // Normalize string: remove spaces and convert to lowercase
-        str = str.replaceAll("\\s+", "").toLowerCase();
+        String normalized = input.replaceAll("\\s+", "").toLowerCase();
 
-        int start = 0;
-        int end = str.length() - 1;
+        int left = 0;
+        int right = normalized.length() - 1;
 
-        // Compare characters from both ends
-        while (start < end) {
-            if (str.charAt(start) != str.charAt(end)) {
+        // Apply palindrome logic
+        while (left < right) {
+            if (normalized.charAt(left) != normalized.charAt(right)) {
                 return false;
             }
-            start++;
-            end--;
+            left++;
+            right--;
         }
 
         return true;
@@ -22,12 +21,12 @@ public class PalindromeCheckerApp1 {
 
     public static void main(String[] args) {
 
-        String input = "Madam Im Adam";
+        String str = "Madam Im Adam";
 
-        if (isPalindrome(input)) {
-            System.out.println("The string is a Palindrome");
+        if (isPalindrome(str)) {
+            System.out.println("Palindrome (ignoring spaces and case)");
         } else {
-            System.out.println("The string is NOT a Palindrome");
+            System.out.println("Not a palindrome");
         }
     }
 }
