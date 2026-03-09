@@ -1,38 +1,77 @@
 import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Scanner;
 
-public class PalindromeCheckerApp1 {
+/* Strategy Interface */
+interface PalindromeStrategy {
+    boolean checkPalindrome(String text);
+}
 
-    // Encapsulated data
-    private String text;
+/* Stack Strategy Implementation */
+class StackStrategy implements PalindromeStrategy {
 
-    // Constructor
-    public PalindromeCheckerApp1(String text) {
-        this.text = text;
-    }
-
-    // Method to check palindrome
-    public boolean checkPalindrome() {
+    public boolean checkPalindrome(String text) {
 
         Stack<Character> stack = new Stack<>();
 
         // Push characters into stack
-        for (int i = 0; i < text.length(); i++) {
-            stack.push(text.charAt(i));
+        for (char c : text.toCharArray()) {
+            stack.push(c);
         }
 
-        // Create reversed string using stack
         String reversed = "";
 
+        // Pop characters to form reversed string
         while (!stack.isEmpty()) {
-            reversed = reversed + stack.pop();
+            reversed += stack.pop();
         }
 
-        // Compare original and reversed
         return text.equalsIgnoreCase(reversed);
     }
+}
 
-    // Main method
+/* Deque Strategy Implementation */
+class DequeStrategy implements PalindromeStrategy {
+
+    public boolean checkPalindrome(String text) {
+
+        Deque<Character> deque = new ArrayDeque<>();
+
+        // Add characters to deque
+        for (char c : text.toCharArray()) {
+            deque.addLast(c);
+        }
+
+        // Compare from both ends
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+/* Context Class */
+class PalindromeChecker {
+
+    private PalindromeStrategy strategy;
+
+    // Inject strategy
+    public PalindromeChecker(PalindromeStrategy strategy) {
+        this.strategy = strategy;
+    }
+
+    public boolean check(String text) {
+        return strategy.checkPalindrome(text);
+    }
+}
+
+/* Main Class */
+public class PalindromeCheckerApp1 {
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -40,11 +79,23 @@ public class PalindromeCheckerApp1 {
         System.out.print("Enter a word: ");
         String input = sc.nextLine();
 
-        // Create object of the class
-        PalindromeCheckerApp1 obj = new PalindromeCheckerApp1(input);
+        System.out.println("Choose Strategy:");
+        System.out.println("1. Stack Strategy");
+        System.out.println("2. Deque Strategy");
 
-        // Call the palindrome method
-        if (obj.checkPalindrome()) {
+        int choice = sc.nextInt();
+
+        PalindromeStrategy strategy;
+
+        if (choice == 1) {
+            strategy = new StackStrategy();
+        } else {
+            strategy = new DequeStrategy();
+        }
+
+        PalindromeChecker checker = new PalindromeChecker(strategy);
+
+        if (checker.check(input)) {
             System.out.println("It is a Palindrome");
         } else {
             System.out.println("Not a Palindrome");
