@@ -3,47 +3,46 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Scanner;
 
-/* Strategy Interface */
-interface PalindromeStrategy {
-    boolean checkPalindrome(String text);
-}
+public class PalindromeCheckerApp1 {
 
-/* Stack Strategy Implementation */
-class StackStrategy implements PalindromeStrategy {
+    // Method 1: Reverse String
+    public static boolean reverseMethod(String text) {
+        String reversed = "";
 
-    public boolean checkPalindrome(String text) {
+        for (int i = text.length() - 1; i >= 0; i--) {
+            reversed += text.charAt(i);
+        }
+
+        return text.equalsIgnoreCase(reversed);
+    }
+
+    // Method 2: Stack Method
+    public static boolean stackMethod(String text) {
 
         Stack<Character> stack = new Stack<>();
 
-        // Push characters into stack
         for (char c : text.toCharArray()) {
             stack.push(c);
         }
 
         String reversed = "";
 
-        // Pop characters to form reversed string
         while (!stack.isEmpty()) {
             reversed += stack.pop();
         }
 
         return text.equalsIgnoreCase(reversed);
     }
-}
 
-/* Deque Strategy Implementation */
-class DequeStrategy implements PalindromeStrategy {
-
-    public boolean checkPalindrome(String text) {
+    // Method 3: Deque Method
+    public static boolean dequeMethod(String text) {
 
         Deque<Character> deque = new ArrayDeque<>();
 
-        // Add characters to deque
         for (char c : text.toCharArray()) {
             deque.addLast(c);
         }
 
-        // Compare from both ends
         while (deque.size() > 1) {
             if (deque.removeFirst() != deque.removeLast()) {
                 return false;
@@ -52,25 +51,6 @@ class DequeStrategy implements PalindromeStrategy {
 
         return true;
     }
-}
-
-/* Context Class */
-class PalindromeChecker {
-
-    private PalindromeStrategy strategy;
-
-    // Inject strategy
-    public PalindromeChecker(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean check(String text) {
-        return strategy.checkPalindrome(text);
-    }
-}
-
-/* Main Class */
-public class PalindromeCheckerApp1 {
 
     public static void main(String[] args) {
 
@@ -79,27 +59,29 @@ public class PalindromeCheckerApp1 {
         System.out.print("Enter a word: ");
         String input = sc.nextLine();
 
-        System.out.println("Choose Strategy:");
-        System.out.println("1. Stack Strategy");
-        System.out.println("2. Deque Strategy");
+        // Reverse Method timing
+        long start1 = System.nanoTime();
+        boolean result1 = reverseMethod(input);
+        long end1 = System.nanoTime();
+        long time1 = end1 - start1;
 
-        int choice = sc.nextInt();
+        // Stack Method timing
+        long start2 = System.nanoTime();
+        boolean result2 = stackMethod(input);
+        long end2 = System.nanoTime();
+        long time2 = end2 - start2;
 
-        PalindromeStrategy strategy;
+        // Deque Method timing
+        long start3 = System.nanoTime();
+        boolean result3 = dequeMethod(input);
+        long end3 = System.nanoTime();
+        long time3 = end3 - start3;
 
-        if (choice == 1) {
-            strategy = new StackStrategy();
-        } else {
-            strategy = new DequeStrategy();
-        }
+        System.out.println("\nPalindrome Results:");
 
-        PalindromeChecker checker = new PalindromeChecker(strategy);
-
-        if (checker.check(input)) {
-            System.out.println("It is a Palindrome");
-        } else {
-            System.out.println("Not a Palindrome");
-        }
+        System.out.println("Reverse Method: " + result1 + " | Time: " + time1 + " ns");
+        System.out.println("Stack Method: " + result2 + " | Time: " + time2 + " ns");
+        System.out.println("Deque Method: " + result3 + " | Time: " + time3 + " ns");
 
         sc.close();
     }
