@@ -1,32 +1,55 @@
+import java.util.Stack;
+import java.util.Scanner;
+
 public class PalindromeCheckerApp1 {
-    public static boolean isPalindrome(String input) {
 
-        // Normalize string: remove spaces and convert to lowercase
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+    // Encapsulated data
+    private String text;
 
-        int left = 0;
-        int right = normalized.length() - 1;
-
-        // Apply palindrome logic
-        while (left < right) {
-            if (normalized.charAt(left) != normalized.charAt(right)) {
-                return false;
-            }
-            left++;
-            right--;
-        }
-
-        return true;
+    // Constructor
+    public PalindromeCheckerApp1(String text) {
+        this.text = text;
     }
 
+    // Method to check palindrome
+    public boolean checkPalindrome() {
+
+        Stack<Character> stack = new Stack<>();
+
+        // Push characters into stack
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
+        }
+
+        // Create reversed string using stack
+        String reversed = "";
+
+        while (!stack.isEmpty()) {
+            reversed = reversed + stack.pop();
+        }
+
+        // Compare original and reversed
+        return text.equalsIgnoreCase(reversed);
+    }
+
+    // Main method
     public static void main(String[] args) {
 
-        String str = "Madam Im Adam";
+        Scanner sc = new Scanner(System.in);
 
-        if (isPalindrome(str)) {
-            System.out.println("Palindrome (ignoring spaces and case)");
+        System.out.print("Enter a word: ");
+        String input = sc.nextLine();
+
+        // Create object of the class
+        PalindromeCheckerApp1 obj = new PalindromeCheckerApp1(input);
+
+        // Call the palindrome method
+        if (obj.checkPalindrome()) {
+            System.out.println("It is a Palindrome");
         } else {
-            System.out.println("Not a palindrome");
+            System.out.println("Not a Palindrome");
         }
+
+        sc.close();
     }
 }
